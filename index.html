@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kunal Shirke — Full Stack Developer portfolio">
+  <title>Kunal Shirke | Full Stack Developer</title>
+  <style>
+    :root {
+      --bg: #f7f9fd;
+      --panel: #fff;
+      --text: #17233b;
+      --muted: #52627a;
+      --accent: #2563eb;
+      --line: #dbe4f0
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, sans-serif
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    .wrap {
+      width: min(1080px, 90%);
+      margin: auto
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(247, 249, 253, .94);
+      backdrop-filter: blur(12px);
+      z-index: 5;
+      border-bottom: 1px solid rgba(219, 228, 240, .7)
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: .08em;
+      color: var(--text)
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .navlinks a {
+      color: var(--muted)
+    }
+
+    section {
+      padding: 64px 0;
+      scroll-margin-top: 78px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: center;
+      min-height: 66vh;
+      padding-top: 54px
+    }
+
+    .eyebrow,
+    .tag {
+      color: var(--accent);
+      font-weight: 750;
+      letter-spacing: .04em
+    }
+
+    .eyebrow {
+      font-size: 13px
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      margin: 14px 0
+    }
+
+    h2 {
+      font-size: 30px;
+      letter-spacing: -.03em;
+      margin: 0 0 22px
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 19px
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 14px
+    }
+
+    .lead {
+      font-size: 18px;
+      max-width: 650px
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      transition: .2s
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+      box-shadow: 0 10px 22px #2563eb22
+    }
+
+    .button.outline {
+      background: transparent;
+      color: var(--accent)
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(23, 35, 59, .035)
+    }
+
+    .code {
+      font: 14px/1.9 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      color: #29466f;
+      overflow-wrap: anywhere
+    }
+
+    .code .key {
+      color: #2563eb
+    }
+
+    .code .str {
+      color: #0f766e
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .skills span,
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 9px;
+      color: #29466f;
+      font-weight: 650;
+      font-size: 14px
+    }
+
+    .project {
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px #2563eb16
+    }
+
+    .project .stack {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent)
+    }
+
+    .timeline {
+      border-left: 2px solid var(--line);
+      padding-left: 22px;
+      margin-left: 8px;
+      display: grid;
+      gap: 18px
+    }
+
+    .timeline .card {
+      position: relative
+    }
+
+    .timeline .card:before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      left: -29px;
+      top: 29px;
+      box-shadow: 0 0 0 5px var(--bg)
+    }
+
+    .note {
+      font-size: 13px;
+      color: #6b7890
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 650
+    }
+
+    @media(max-width:720px) {
+
+      .hero,
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 44px
+      }
+
+      section {
+        padding: 44px 0
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0
+      }
+
+      .navlinks {
+        gap: 12px 16px
+      }
+
+      .code {
+        font-size: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">KUNAL SHIRKE</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">HELLO, I'M KUNAL SHIRKE</span>
+        <h1>Full Stack<br>Developer.</h1>
+        <p class="lead">Building modern websites and exploring AI-powered solutions.</p>
+        <p>I'm a Second-Year Computer Engineering student interested in creating useful, responsive and engaging digital
+          experiences.</p>
+        <div class="actions">
+          <a class="button" href="#projects">View Projects</a>
+          <a class="button outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="card code"><span class="key">const</span> developer = {
+        name: <span class="str">"Kunal Shirke"</span>,
+        role: <span class="str">"Full Stack Developer"</span>,
+        skills: [
+        <span class="str">"HTML"</span>,
+        <span class="str">"CSS"</span>,
+        <span class="str">"JavaScript"</span>,
+        <span class="str">"React.js"</span>,
+        <span class="str">"Bootstrap"</span>
+        ],
+        tools: [<span class="str">"Git"</span>, <span class="str">"GitHub"</span>],
+        mindset: <span class="str">"Keep learning"</span>
+        };
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I'm Kunal Shirke, a Full Stack Developer and a Second-Year BE Computer Engineering student from
+        Maharashtra, India. I enjoy building modern websites, learning new technologies and exploring how AI-powered
+        solutions can improve everyday experiences.</p>
+      <p>I'm continuously developing my skills through hands-on projects, internship activities and volunteering
+        experiences. I value curiosity, consistency and learning by building.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>Bootstrap</span><span>Git
+          &amp; GitHub</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+
+        <article class="card project">
+          <h3>BiteBox – Food Ordering Website </h3>
+          <p>Developed a responsive food ordering website with structured pages and interactive interface elements.
+            Created login and signup forms and added JavaScript validation to check user input before submission.
+            Used CSS to organize page layouts and improve usability across different screen sizes.
+          </p>
+          <span class="stack">HTML · CSS · JavaScript</span>
+          <p class="note" style="margin-top:14px">Add your live demo and repository links when available.</p>
+        </article>
+
+        <article class="card project">
+          <h3>KRONOS – Watch E-commerce Website </h3>
+          <p>Built a responsive watch e-commerce website with product browsing and shopping-related pages.
+            Implemented wishlist, shopping cart, checkout, order confirmation, and order-related user flows.
+          </p>
+          <span class="stack">HTML · CSS · JavaScript</span>
+          <p class="note" style="margin-top:14px">Add your live demo and repository links when available.</p>
+        </article>
+
+        <article class="card project">
+          <h3>ShopCart – E-commerce Frontend </h3>
+          <p>Developed an e-commerce frontend using React.js, with a component-based structure for organizing the
+            interface.
+            Created reusable React components and implemented interactive shopping cart functionality.
+            Applied Bootstrap and CSS to build a responsive and consistent user interface.
+          </p>
+          <span class="stack">React.js · JavaScript · HTML · CSS · Bootstrap </span>
+          
+        </article>
+
+        <article class="card project">
+          <h3>InAmigos - Awareness website</h3>
+          <p>Developed a responsive, multi-page NGO awareness website
+            to showcase the organisation's mission, social initiatives,
+            ongoing projects and community impact. The website helps
+            visitors explore causes and learn how they can contribute
+            through volunteering and support.
+          </p>
+          <span class="stack">HTML · CSS </span>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience &amp; Volunteering</h2>
+      <div class="timeline">
+        <article class="card">
+          <h3>InAmigos Foundation</h3>
+          <div class="tag">Internship</div>
+          <p>Internship experience involving assigned learning activities and practical tasks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>BTech / BE — Computer Engineering</h3>
+        <p>Currently pursuing · Second Year</p>
+        <span class="tag">Maharashtra, India</span>
+        <p class="note" style="margin-top:12px">College name can be added when you provide it.</p>
+      </div>
+    </section>
+
+    <section id="learning">
+      <h2>What I'm Exploring</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Modern Web Development</h3>
+          <p>Building responsive interfaces and improving front-end development skills.</p>
+        </article>
+        <article class="card">
+          <h3>AI-Powered Solutions</h3>
+          <p>Exploring ways AI can support useful, engaging digital products.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Let's Connect</h2>
+      <p>I'm interested in learning opportunities, collaborative projects and professional connections.</p>
+      <div class="contact-links">
+        <span>Email: <a href="shirkekunal@gmail.com">shirkekunal2007@gmail.com</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/kunal-shirke-502b02420/">https://www.linkedin.com/in/kunal-shirke-502b02420/</a> </span>
+        <!-- <span>GitHub: </span> -->
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">© 2026 Kunal Shirke · Built with curiosity and code.</div>
+  </footer>
+</body>
+
+</html>
